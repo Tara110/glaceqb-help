@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'">
+<title>Remote support | Glace</title>
+<style>
+*{box-sizing:border-box}
+body{--blue:#0667fa;--ink:#061f41;margin:0;background:#edf5ff;color:#435875;font:17px/1.45 "Segoe UI",Arial,sans-serif}
+header,header div,button,small{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding:18px 3.6%;color:var(--ink);font-size:32px;font-weight:700;letter-spacing:-1.4px}
+svg{color:var(--blue);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;font-weight:600;cursor:pointer;justify-content:center;background:transparent;color:#064492;border:1.5px solid #78afff;border-radius:30px;padding:7px 17px;font-size:17px}
+button:hover{background:#daeaff}
+main{text-align:center;width:min(540px,92%);margin:clamp(18px,calc(50svh - 340px),130px) auto 30px}
+form,dialog{background:white;border:0;box-shadow:0 12px 34px #16488517;border-radius:21px;padding:34px 6% 28px}
+h1,h2,b{color:var(--ink)}
+h1{font-size:clamp(28px,6vw,37px);line-height:1.2;letter-spacing:-1px;margin:8px 0 12px}
+label{font-size:18px}
+#digits{position:relative;display:flex;gap:3%;max-width:400px;margin:32px auto}
+#digits span{flex:1;min-width:0;aspect-ratio:1/1.09;border:2px solid #c1cede;border-radius:10px;display:grid;place-items:center;font:bold 27px Arial;color:var(--ink)}
+#digits:focus-within .active{border-color:var(--blue);box-shadow:0 0 0 3px #e2efff}
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;font-size:20px}
+form button{background:var(--blue);border:none;color:white;width:100%;padding:13px;border-radius:11px;font-size:20px}
+form button:hover{background:#0055ce}
+small{justify-content:center;font-size:16px;margin-top:25px;gap:7px}
+main p{margin:25px 0 0}
+#message:not(:empty){margin:-14px 0 16px;color:#a12727}
+dialog{width:min(460px,92%);padding:28px;color:inherit}
+dialog::backdrop{background:#031e4055}
+h2{margin:0}
+@media(max-width:520px){header{font-size:26px;padding:16px}label,main p{font-size:16px}small{font-size:14px}form button{font-size:18px}}
+</style>
+<header><div><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><path stroke-width="8" d="M30 8A15 15 0 1 0 35 20H22"/></svg>Glace</div>
+<button id="help" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1"/></svg>Help</button></header>
+<main>
+<form action="https://secure.logmeinrescue.eu/Customer/Code.aspx" method="post" autocomplete="off" novalidate>
+<svg width="90" height="90" viewBox="0 0 90 90" style="stroke-width:4" aria-hidden="true"><path d="M13 38a32 32 0 0 1 64 0M77 66q-2 15-20 15"/><rect x="3" y="38" width="15" height="28" rx="5"/><rect x="72" y="38" width="15" height="28" rx="5"/><rect x="40" y="76" width="16" height="10" rx="5"/></svg>
+<h1>Remote support</h1>
+<label for="pin">Enter the 6-digit code from your Glace technician.</label>
+<div id="digits"><input id="pin" name="Code" required inputmode="numeric" pattern="[0-9]{6}" aria-describedby="message"></div>
+<div id="message" role="alert"></div>
+<input type="hidden" name="hostederrorhandling" value="1">
+<button>Connect to technician</button>
+<small><svg width="23" height="25" viewBox="0 0 24 26" aria-hidden="true"><path d="M12 2l10 4v7q0 6-10 11Q2 19 2 13V6zM8 13l3 3 6-6"/></svg><span>Powered by <b>LogMeIn Rescue</b></span></small>
+</form>
+<p>Only continue if you requested support.</p>
+<noscript>Enable JavaScript to enter your code.</noscript>
+</main>
+<dialog aria-labelledby="title"><h2 id="title">Connecting to Glace</h2>
+<p>Ask your Glace technician for a new code if yours has expired. You can type or paste all six digits.</p>
+<p>Connecting sends your code directly to LogMeIn Rescue EU. Rescue may ask you to download an app or approve screen sharing or remote control. Close private documents first.</p>
+<p>If someone contacted you unexpectedly, stop and verify their identity independently. Never share passwords or banking codes. You can end the session in Rescue at any time.</p>
+<button>Close</button></dialog>
+<script src="support.js"></script>
+</html>
