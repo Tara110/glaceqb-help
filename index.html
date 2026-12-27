@@ -1,58 +1,407 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-fOZTCcJe41vsNIcC80+bKlQGsrhQI7Jw+eXgllEaP3I='">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer-when-downgrade">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'">
-<title>Remote support | Glace</title>
+<title>Support session preview | Glace</title>
+<link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}
-body{--blue:#0667fa;--ink:#061f41;margin:0;background:#edf5ff;color:#435875;font:17px/1.45 "Segoe UI",Arial,sans-serif}
-header,header div,button,small{display:flex;align-items:center;gap:10px}
-header{justify-content:space-between;padding:18px 3.6%;color:var(--ink);font-size:32px;font-weight:700;letter-spacing:-1.4px}
-svg{color:var(--blue);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-button{font:inherit;font-weight:600;cursor:pointer;justify-content:center;background:transparent;color:#064492;border:1.5px solid #78afff;border-radius:30px;padding:7px 17px;font-size:17px}
-button:hover{background:#daeaff}
-main{text-align:center;width:min(540px,92%);margin:clamp(18px,calc(50svh - 340px),130px) auto 30px}
-form,dialog{background:white;border:0;box-shadow:0 12px 34px #16488517;border-radius:21px;padding:34px 6% 28px}
-h1,h2,b{color:var(--ink)}
-h1{font-size:clamp(28px,6vw,37px);line-height:1.2;letter-spacing:-1px;margin:8px 0 12px}
-label{font-size:18px}
-#digits{position:relative;display:flex;gap:3%;max-width:400px;margin:32px auto}
-#digits span{flex:1;min-width:0;aspect-ratio:1/1.09;border:2px solid #c1cede;border-radius:10px;display:grid;place-items:center;font:bold 27px Arial;color:var(--ink)}
-#digits:focus-within .active{border-color:var(--blue);box-shadow:0 0 0 3px #e2efff}
-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;font-size:20px}
-form button{background:var(--blue);border:none;color:white;width:100%;padding:13px;border-radius:11px;font-size:20px}
-form button:hover{background:#0055ce}
-small{justify-content:center;font-size:16px;margin-top:25px;gap:7px}
-main p{margin:25px 0 0}
-#message:not(:empty){margin:-14px 0 16px;color:#a12727}
-dialog{width:min(460px,92%);padding:28px;color:inherit}
-dialog::backdrop{background:#031e4055}
-h2{margin:0}
-@media(max-width:520px){header{font-size:26px;padding:16px}label,main p{font-size:16px}small{font-size:14px}form button{font-size:18px}}
+#portal-proposal {--gs-green:#2CA01C; --gs-blue:#236CFF; --gs-ink:#222222; --gs-body:#4B5563;
+  --gs-border:#D1D5DB; --gs-paper:#FFFFFF; --gs-canvas:#F5F7FA;
+  --gs-stroke:color-mix(in srgb,var(--gs-border) 70%,white);
+  --gs-font:"Avenir Next","Avenir Next LT Pro","Avenir Next LT W01",Avenir,"Segoe UI",sans-serif;
+  --gs-web-font:var(--gs-font); --gs-round:17px; --gs-ink-on-green:#fff;
+  width:100%; min-width:0; container:gs-outer / inline-size;
+  font:400 14px/1.45 var(--gs-font); letter-spacing:normal; text-align:left;
+  -webkit-font-smoothing:antialiased;}
+#portal-proposal *,#portal-proposal *::before,#portal-proposal *::after {box-sizing:border-box}
+#portal-proposal [hidden] {display:none!important}
+#portal-proposal :is(h1,h2,h3,p,dl,dd,dt,ol,li,button,input,select,textarea) {margin:0; padding:0; font:inherit; letter-spacing:normal; color:inherit}
+#portal-proposal :is(h1,h2,h3,p,dd,dt,span,strong,.gs-file-name) {overflow-wrap:anywhere}
+#portal-proposal :is(button,input,select,textarea) {background:transparent; border:0; min-width:0; box-shadow:none}
+#portal-proposal .gs-window button {display:inline-flex; gap:8px; align-items:center; justify-content:center; line-height:1.35; border-radius:8px; text-align:center; font-weight:600}
+#portal-proposal .gs-window button:hover {filter:brightness(.94)}
+#portal-proposal .gs-window :is(select,input,textarea,button):focus-visible {outline:3px solid var(--gs-blue); outline-offset:3px}
+#portal-proposal .gs-window button:active {transform:translateY(1px)}
+#portal-proposal .gs-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:2px 1px 4px}
+#portal-proposal .gs-screen {min-width:0;container:gs-screen / inline-size}
+#portal-proposal .gs-accessible {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#portal-proposal .gs-icon {width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+#portal-proposal .gs-window {color-scheme:light;color:var(--gs-ink);background:var(--gs-canvas);border:1px solid var(--gs-border);border-radius:var(--gs-round);overflow:clip}
+#portal-proposal .gs-portal {font-family:var(--gs-web-font)}
+#portal-proposal .gs-top {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;background:var(--gs-paper);padding:18px clamp(24px,4.5cqi,52px);border-bottom:1px solid var(--gs-stroke)}
+#portal-proposal :is(.gs-wordmark,.gs-contact) {display:inline-flex;align-items:center;min-width:0;max-width:100%;gap:10px;line-height:1.23}
+#portal-proposal .gs-wordmark {font-size:clamp(20px,2.37cqi,25px);font-weight:700}
+#portal-proposal .gs-logo {width:1.67em;height:1.67em;flex:none;display:block}
+#portal-proposal .gs-contact {font-size:15px;color:var(--gs-blue);font-weight:600;gap:8px}
+#portal-proposal .gs-join-grid {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.89fr);align-items:center;gap:clamp(30px,6.4cqi,78px);padding:clamp(30px,4.8cqi,55px) clamp(26px,6.7cqi,85px);max-width:1200px;margin:auto}
+#portal-proposal .gs-join-box {min-width:0;background:var(--gs-paper);border-radius:var(--gs-round);border:1px solid var(--gs-stroke);box-shadow:0 7px 19px -9px #21365423,0 2px 4px #21365404;padding:clamp(25px,3.84cqi,43px) clamp(24px,3.5cqi,39px) clamp(20px,2.65cqi,29px)}
+#portal-proposal .gs-window h1 {font-size:clamp(23px,3.08cqi,32px);font-weight:700;line-height:1.19;letter-spacing:-.02em}
+#portal-proposal .gs-window p {color:var(--gs-body);font-weight:400;line-height:1.47}
+#portal-proposal .gs-join-box p {margin-top:8px;font-size:clamp(14px,1.57cqi,16px)}
+#portal-proposal .gs-pin-row {display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-top:clamp(26px,3.5cqi,39px);font-size:clamp(13px,1.5cqi,15px);font-weight:600}
+#portal-proposal .gs-window .gs-link {color:var(--gs-blue);font-size:clamp(13px,1.42cqi,14px);font-weight:600;line-height:1.4;border-radius:3px}
+#portal-proposal .gs-window .gs-link:hover {text-decoration:underline}
+#portal-proposal .gs-join-box .gs-hint {font-size:14px;margin-top:9px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--gs-blue) 6%,white)}
+#portal-proposal .gs-digits {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) .15fr repeat(3,minmax(0,1fr));align-items:center;gap:clamp(5px,.78cqi,10px);margin:11px 0 clamp(23px,2.7cqi,28px);font-variant-numeric:tabular-nums}
+#portal-proposal .gs-digits span {font-size:clamp(24px,3cqi,32px);font-weight:600;display:grid;place-items:center;border:1px solid var(--gs-border);height:clamp(49px,6.1cqi,64px);border-radius:9px;line-height:1;background:#fff;box-shadow:0 1px 2px #23345508}
+#portal-proposal .gs-digits i {height:2px;background:#adb5c1;border-radius:5px}
+#portal-proposal .gs-window .gs-primary {background:var(--gs-green);color:var(--gs-ink-on-green);font-weight:700;border-radius:9px}
+#portal-proposal .gs-window .gs-download {display:flex;width:100%;font-size:19px;min-height:54px;padding:13px 12px;gap:10px;line-height:1.28}
+#portal-proposal .gs-download .gs-icon {width:1.1em;height:1.1em;stroke-width:2}
+#portal-proposal .gs-provider {display:flex;align-items:center;justify-content:center;gap:6px;font-size:clamp(12px,1.38cqi,14px);color:var(--gs-body);margin-top:23px}
+#portal-proposal .gs-provider .gs-icon {width:16px;height:16px}
+#portal-proposal .gs-doc-icon {display:grid;place-items:center;border-radius:12px;background:#eff5ff;color:var(--gs-blue);width:46px;height:46px;margin:0 0 18px}
+#portal-proposal .gs-doc-icon .gs-icon {width:24px;height:24px}
+#portal-proposal .gs-file-name {border:1px solid var(--gs-border);background:var(--gs-canvas);padding:13px 12px;border-radius:9px;font-weight:600;font-size:15px;text-align:center;margin-top:18px}
+#portal-proposal .gs-join-box .gs-demo-message {font-size:13px;margin-bottom:18px}
+#portal-proposal .gs-window .gs-return {display:flex;gap:6px;font-size:15px}
+#portal-proposal .gs-guide {min-width:0}
+#portal-proposal .gs-art {display:block;width:100%;max-width:350px;margin:-14px auto 9px}
+#portal-proposal .gs-window h2 {font-size:clamp(19px,2.2cqi,23px);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+#portal-proposal .gs-instructions ol {display:grid;list-style:none;gap:17px;margin-top:17px}
+#portal-proposal .gs-instructions li {display:flex;gap:12px;align-items:flex-start}
+#portal-proposal .gs-step {display:grid;place-items:center;background:color-mix(in srgb,var(--gs-blue) 11%,var(--gs-paper));color:#174ebd;font-size:14px;font-weight:700;min-width:27px;height:27px;border-radius:50%}
+#portal-proposal .gs-window h3 {font-size:clamp(15px,1.65cqi,17px);font-weight:650;line-height:1.3;margin:2px 0 4px}
+#portal-proposal .gs-instructions p {font-size:clamp(13px,1.5cqi,15px)}
+#portal-proposal .gs-exe {display:inline-block;max-width:100%;font-weight:600;color:var(--gs-ink)}
+@container gs-screen (min-width:605px) {
+#portal-proposal[data-side="right"] .gs-join-grid {grid-template-columns:minmax(0,.89fr) minmax(0,1.1fr)}
+#portal-proposal[data-side="right"] .gs-guide {order:-1}
+}
+@container gs-screen (min-width:605px) and (max-width:850px) {
+#portal-proposal .gs-join-grid {gap:4.3cqi;padding:4.5cqi 3.65cqi;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+#portal-proposal .gs-join-box {padding-inline:24px}
+#portal-proposal .gs-join-box .gs-download {font-size:18px}
+#portal-proposal .gs-instructions li {gap:9px}
+}
+@container gs-screen (min-width:605px) and (max-width:680px) {
+#portal-proposal .gs-join-grid {gap:3.6cqi;padding:4.5cqi 3cqi;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+#portal-proposal .gs-join-box {padding-inline:20px}
+#portal-proposal .gs-join-box h1 {font-size:22px}
+#portal-proposal .gs-join-box p {font-size:13.5px}
+#portal-proposal .gs-join-box .gs-download {font-size:17px;gap:7px}
+#portal-proposal .gs-join-box .gs-digits {gap:4px}
+#portal-proposal .gs-instructions .gs-step {min-width:24px;height:24px;font-size:13px}
+}
+@container gs-screen (max-width:604px) {
+#portal-proposal .gs-join-grid {grid-template-columns:minmax(0,1fr);padding:27px 6cqi 32px;gap:22px;max-width:540px}
+#portal-proposal .gs-top {padding:17px 6cqi;gap:18px}
+#portal-proposal .gs-contact {font-size:14px}
+#portal-proposal .gs-wordmark {font-size:20px}
+#portal-proposal .gs-window h1 {font-size:clamp(21px,5.7cqi,28px)}
+#portal-proposal .gs-join-box {padding:30px 6cqi 24px}
+#portal-proposal .gs-join-box p {font-size:15px}
+#portal-proposal .gs-digits {gap:1.4cqi}
+#portal-proposal .gs-digits span {height:clamp(44px,12cqi,57px);font-size:25px}
+#portal-proposal .gs-pin-row {font-size:14px}
+#portal-proposal .gs-window .gs-link {font-size:14px}
+#portal-proposal .gs-art {max-width:225px;margin:0 auto 8px}
+#portal-proposal .gs-guide {padding:0 3cqi}
+#portal-proposal .gs-guide h2 {font-size:21px}
+#portal-proposal .gs-guide h3 {font-size:16px}
+#portal-proposal .gs-guide p {font-size:14px}
+}
+@container gs-screen (max-width:500px) {
+#portal-proposal .gs-contact {font-size:13px}
+#portal-proposal .gs-portal .gs-top {padding:18px 5cqi;gap:19px}
+#portal-proposal .gs-portal .gs-wordmark {font-size:18px;gap:7px}
+}
+@container gs-screen (max-width:420px) {
+#portal-proposal .gs-portal .gs-top {flex-direction:column;align-items:center;padding:18px 7cqi}
+#portal-proposal .gs-portal .gs-wordmark {font-size:20px}
+#portal-proposal .gs-join-grid {padding:5cqi 4cqi 26px}
+#portal-proposal .gs-join-box {padding:25px 5.6cqi 19px}
+#portal-proposal .gs-window .gs-download {font-size:17px;gap:8px;min-height:50px;padding-inline:7px}
+#portal-proposal .gs-window .gs-link,#portal-proposal .gs-pin-row {font-size:13px}
+#portal-proposal .gs-join-box p {font-size:14px}
+}
+@container gs-screen (max-width:343px) {
+#portal-proposal .gs-window .gs-download {font-size:16px}
+}
+@media (pointer:coarse) {
+#portal-proposal .gs-window button {min-height:44px}
+#portal-proposal .gs-window :is(input,textarea,select) {font-size:16px}
+#portal-proposal .gs-pin-row {margin-top:18px}
+#portal-proposal .gs-digits {margin-top:3px}
+}
+#portal-proposal .gs-portal {--gs-page:#f5f7fa;background:var(--gs-page);--gs-button-radius:9px}
+#portal-proposal[data-paper="sky"] .gs-portal {--gs-page:#e8f1ff}
+#portal-proposal[data-paper="mint"] .gs-portal {--gs-page:#e6f7eb}
+#portal-proposal[data-shape="pill"] .gs-portal {--gs-button-radius:60px}
+#portal-proposal[data-shape="square"] .gs-portal {--gs-button-radius:3px}
+#portal-proposal[data-size="small"] .gs-wordmark .gs-logo {width:1.2em;height:1.2em}
+#portal-proposal[data-size="large"] .gs-wordmark .gs-logo {width:2.2em;height:2.2em}
+#portal-proposal .gs-window .gs-download {border-radius:var(--gs-button-radius)}
+#portal-proposal .gs-portal .gs-pin-row {margin-top:clamp(31px,3.8cqi,44px);font-weight:600;row-gap:10px}
+#portal-proposal .gs-portal .gs-hint {color:var(--gs-body);margin-top:17px}
+#portal-proposal .gs-portal .gs-digits {margin-top:17px}
+#portal-proposal .gs-art-wrap {margin:-7px auto 22px;width:93%;max-width:320px}
+#portal-proposal .gs-art-wrap .gs-art {margin:auto;max-width:none}
+#portal-proposal .gs-instructions ol {margin-top:24px;gap:18px}
+#portal-proposal .gs-guide-title {width:fit-content;max-width:100%}
+#portal-proposal .gs-instructions .gs-step-copy {flex:1;min-width:0}
+#portal-proposal .gs-instructions .gs-exe {display:block;font-size:clamp(13px,1.5cqi,15px);margin-top:11px;overflow-wrap:anywhere}
+#portal-proposal .gs-instructions li {gap:16px}
+#portal-proposal .gs-instructions li>div:last-child {min-width:0}
+#portal-proposal .gs-instructions li .gs-step {flex-shrink:0}
+#portal-proposal .gs-guide {min-width:0}
+#portal-proposal .gs-join-grid {padding-block:clamp(32px,4.4cqi,52px)}
+#portal-proposal .gs-portal .gs-notice {padding:15px 7%;font-weight:600;color:#1a488f;background:#e1edff;text-align:center;font-size:14px}
+#portal-proposal .gs-notice>div {display:inline-block;max-width:100%}
+#portal-proposal .gs-bottom {display:flex;align-items:center;flex-wrap:wrap;gap:18px 14px;border-top:1px solid var(--gs-stroke);padding:13px clamp(24px,4.5cqi,52px);background:var(--gs-paper);font-size:14px;color:var(--gs-body)}
+#portal-proposal .gs-bottom :is(.gs-reach,.gs-vision),#portal-proposal .gs-reach>span {display:flex;gap:12px 21px;align-items:center;flex-wrap:wrap;min-width:0}
+#portal-proposal .gs-reach>span {gap:7px;flex-wrap:nowrap}
+#portal-proposal .gs-bottom .gs-icon {width:17px;height:17px}
+#portal-proposal .gs-bottom .gs-vision {margin-left:auto;gap:6px}
+#portal-proposal .gs-vision button {font-size:13px;padding:8px 10px;line-height:1.3;gap:6px;border:1px solid transparent;color:var(--gs-body)}
+#portal-proposal .gs-vision button:hover {background:#f5f7fa}
+#portal-proposal .gs-vision button[aria-pressed="true"] {border-color:currentColor;color:#1355b6;background:#edf4ff}
+#portal-proposal .gs-aa {font-size:16px;line-height:1;font-weight:700}
+#portal-proposal[data-digits="line"] .gs-digits span {border:0;border-bottom:2px solid var(--gs-border);border-radius:0;background:transparent;box-shadow:none}
+#portal-proposal[data-digits="pair"] .gs-digits {gap:0;grid-template-columns:repeat(3,minmax(0,1fr)) .5fr repeat(3,minmax(0,1fr))}
+#portal-proposal[data-digits="pair"] .gs-digits span {border-left:0;border-right:0;border-radius:0;box-shadow:none}
+#portal-proposal[data-digits="pair"] .gs-digits span:is(:first-child,:nth-child(5)) {border-left:1px solid var(--gs-border);border-radius:8px 0 0 8px}
+#portal-proposal[data-digits="pair"] .gs-digits span:is(:nth-child(3),:last-child) {border-right:1px solid var(--gs-border);border-radius:0 8px 8px 0}
+#portal-proposal[data-digits="pair"] .gs-digits i {margin:0 25%}
+#portal-proposal[data-side="center"] .gs-join-grid {grid-template-columns:minmax(0,1fr);max-width:740px;padding-inline:clamp(23px,6cqi,66px);gap:31px}
+#portal-proposal[data-side="center"] .gs-join-box {max-width:482px;width:100%;margin:auto}
+#portal-proposal[data-side="center"] .gs-guide {display:flex;gap:30px;align-items:center;justify-content:center}
+#portal-proposal[data-side="center"] .gs-guide .gs-art-wrap {margin:0;width:37%;flex-shrink:0}
+#portal-proposal[data-side="center"] .gs-instructions {width:100%;max-width:435px}
+#portal-proposal[data-large="true"] .gs-portal :is(p,.gs-contact,.gs-pin-row,.gs-window .gs-link,.gs-provider,.gs-exe,.gs-notice,.gs-hint,.gs-reach) {font-size:17px}
+#portal-proposal[data-large="true"] .gs-portal h1 {font-size:clamp(26px,3.8cqi,36px)}
+#portal-proposal[data-large="true"] .gs-portal h2 {font-size:26px}
+#portal-proposal[data-large="true"] .gs-portal h3 {font-size:20px}
+#portal-proposal[data-large="true"] .gs-portal .gs-download {font-size:21px}
+#portal-proposal[data-large="true"] .gs-portal .gs-digits span {font-size:clamp(25px,4cqi,36px)}
+#portal-proposal[data-contrast="true"] .gs-portal {--gs-page:#fff;--gs-border:#222;--gs-stroke:#111;--gs-ink:#000;--gs-body:#111;--gs-blue:#003b9f;--gs-green:#125e15;--gs-ink-on-green:#fff;border-color:#111}
+#portal-proposal[data-contrast="true"] .gs-portal .gs-link {text-decoration:underline}
+@container gs-screen (max-width:744px) {
+#portal-proposal .gs-instructions li {gap:12px}
+}
+@container gs-screen (max-width:604px) {
+#portal-proposal .gs-portal .gs-join-grid {padding-block:6cqi 8cqi}
+#portal-proposal .gs-portal .gs-art-wrap {max-width:217px;margin:0 auto 23px}
+#portal-proposal[data-side="center"] .gs-guide {flex-direction:column}
+#portal-proposal[data-side="center"] .gs-guide .gs-art-wrap {width:72%}
+#portal-proposal .gs-bottom {flex-direction:column;padding:20px 14px 13px;gap:10px;align-items:center}
+#portal-proposal .gs-bottom .gs-vision {margin:0;justify-content:center}
+#portal-proposal .gs-bottom .gs-reach {justify-content:center;gap:9px 17px}
+}
+@container gs-screen (max-width:367px) {
+#portal-proposal .gs-bottom .gs-vision button {padding:7px 5px;font-size:12px}
+#portal-proposal .gs-bottom .gs-vision {gap:1px}
+}
+@media (pointer:coarse) {
+#portal-proposal .gs-portal .gs-pin-row {margin-top:26px}
+#portal-proposal .gs-portal .gs-digits {margin-top:14px}
+}
+#portal-proposal .gs-wordmark .gs-user-logo {display:block;height:1.75em;width:auto;max-width:min(6em,36cqi);flex:none;object-fit:contain}
+#portal-proposal .gs-wordmark {max-width:100%}
+#portal-proposal .gs-wordmark span {min-width:0}
+#portal-proposal :is(.gs-wordmark,.gs-contact,.gs-notice>div,.gs-copy,.gs-pin-row,.gs-hint,.gs-download-wrap,.gs-art-wrap,.gs-guide-title,.gs-step-copy>div,.gs-reach) {position:relative}
+#portal-proposal[data-size="small"] .gs-wordmark .gs-user-logo {height:1.3em;max-width:min(5em,32cqi)}
+#portal-proposal[data-size="large"] .gs-wordmark .gs-user-logo {height:2.35em;max-width:min(7.5em,40cqi)}
+#portal-proposal .gs-wordmark[data-full-logo="true"] .gs-user-logo {max-width:min(78cqi,11em)}
+#portal-proposal[data-size="small"] .gs-wordmark[data-full-logo="true"] .gs-user-logo {max-width:min(62cqi,8em)}
+#portal-proposal[data-size="large"] .gs-wordmark[data-full-logo="true"] .gs-user-logo {max-width:min(80cqi,14em)}
+#portal-proposal .gs-art-wrap .gs-user-art {display:block;object-fit:contain;max-width:100%;width:100%;aspect-ratio:1.84;height:auto;margin:auto}
+#portal-proposal[data-art-size="small"] .gs-guide .gs-art-wrap {width:68%;max-width:225px}
+#portal-proposal[data-art-size="large"] .gs-guide .gs-art-wrap {width:100%;max-width:420px}
+#portal-proposal[data-side="center"][data-art-size="small"] .gs-guide .gs-art-wrap {width:29%}
+#portal-proposal[data-side="center"][data-art-size="large"] .gs-guide .gs-art-wrap {width:44%}
+@container gs-screen (max-width:604px){
+#portal-proposal[data-art-size="small"] .gs-guide .gs-art-wrap {max-width:158px;width:68%}
+#portal-proposal[data-art-size="large"] .gs-guide .gs-art-wrap {max-width:280px;width:96%}
+}
+html,body {margin:0;padding:0;background:white;color:#222}
+#portal-proposal {max-width:1150px;margin:0 auto;padding:0 16px 18px;box-sizing:border-box}
+#portal-proposal .test-label {text-align:center;color:#4b5563;font-size:13px;padding:13px 5px;line-height:18px}
+@media(max-width:505px){#portal-proposal{padding-inline:8px}}
 </style>
-<header><div><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><path stroke-width="8" d="M30 8A15 15 0 1 0 35 20H22"/></svg>Glace</div>
-<button id="help" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1"/></svg>Help</button></header>
-<main>
-<form action="https://secure.logmeinrescue.eu/Customer/Code.aspx" method="post" autocomplete="off" novalidate>
-<svg width="90" height="90" viewBox="0 0 90 90" style="stroke-width:4" aria-hidden="true"><path d="M13 38a32 32 0 0 1 64 0M77 66q-2 15-20 15"/><rect x="3" y="38" width="15" height="28" rx="5"/><rect x="72" y="38" width="15" height="28" rx="5"/><rect x="40" y="76" width="16" height="10" rx="5"/></svg>
-<h1>Remote support</h1>
-<label for="pin">Enter the 6-digit code from your Glace technician.</label>
-<div id="digits"><input id="pin" name="Code" required inputmode="numeric" pattern="[0-9]{6}" aria-describedby="message"></div>
-<div id="message" role="alert"></div>
-<input type="hidden" name="hostederrorhandling" value="1">
-<button>Connect to technician</button>
-<small><svg width="23" height="25" viewBox="0 0 24 26" aria-hidden="true"><path d="M12 2l10 4v7q0 6-10 11Q2 19 2 13V6zM8 13l3 3 6-6"/></svg><span>Powered by <b>LogMeIn Rescue</b></span></small>
-</form>
-<p>Only continue if you requested support.</p>
-<noscript>Enable JavaScript to enter your code.</noscript>
-</main>
-<dialog aria-labelledby="title"><h2 id="title">Connecting to Glace</h2>
-<p>Ask your Glace technician for a new code if yours has expired. You can type or paste all six digits.</p>
-<p>Connecting sends your code directly to LogMeIn Rescue EU. Rescue may ask you to download an app or approve screen sharing or remote control. Close private documents first.</p>
-<p>If someone contacted you unexpectedly, stop and verify their identity independently. Never share passwords or banking codes. You can end the session in Rescue at any time.</p>
-<button>Close</button></dialog>
-<script src="support.js"></script>
-</html>
+</head><body>
+<div id="portal-proposal" data-side="left" data-digits="boxes" data-size="standard" data-art-size="standard" data-shape="rounded" data-paper="gray" style="--gs-green:#2ca01c;--gs-blue:#236cff;--gs-web-font:var(--gs-font);--gs-ink-on-green:#ffffff">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="display:block;position:absolute">
+    <defs>
+      <symbol id="gs-bubbles" viewBox="0 0 48 48">
+        <path fill="var(--gs-blue)" d="M19 19h15a11 11 0 0 1 11 11v12.3c0 1.4-1.4 2.1-2.5 1.4L36.8 40H25a10 10 0 0 1-10-10v-7a4 4 0 0 1 4-4Z"/>
+        <path fill="var(--gs-green)" stroke="white" stroke-width="2.5" d="M15 3h9a13 13 0 0 1 13 13v2a13 13 0 0 1-13 13H13L4.9 36a1.8 1.8 0 0 1-2.8-1.5V16A13 13 0 0 1 15 3Z"/>
+        <g fill="white"><circle cx="12" cy="17" r="2.25"/><circle cx="19.5" cy="17" r="2.25"/><circle cx="27" cy="17" r="2.25"/></g>
+      </symbol>
+      <symbol id="gs-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6.5 7 5.4a2.5 2.5 0 0 0 3 0l7-5.4"/></symbol>
+      <symbol id="gs-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5"/></symbol>
+      <symbol id="gs-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4.5v2.1"/></symbol>
+      <symbol id="gs-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></symbol>
+      <symbol id="gs-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h5"/></symbol>
+      <symbol id="gs-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="gs-phone" viewBox="0 0 24 24"><path d="M7.5 3H4.7a2 2 0 0 0-2 2.2 18.1 18.1 0 0 0 16.1 16 2 2 0 0 0 2.2-2v-2.6a1.8 1.8 0 0 0-1.5-1.8l-3.6-.9a1.9 1.9 0 0 0-1.9.6l-1.3 1.3a16 16 0 0 1-4.6-4.6l1.4-1.4a1.9 1.9 0 0 0 .5-1.9l-.8-3.4A1.8 1.8 0 0 0 7.5 3Z"/></symbol>
+      <symbol id="gs-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></symbol>
+      <radialGradient id="gs-shadow"><stop stop-color="#345583" stop-opacity=".22"/><stop offset="1" stop-color="#6f8bad" stop-opacity="0"/></radialGradient>
+      <filter id="gs-float" x="-35%" y="-30%" width="175%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="4.2" flood-color="#274774" flood-opacity=".2"/></filter>
+    </defs>
+  </svg>
+<p class="test-label">Preview only · Business and contact details are placeholders · Remote support is off</p>
+<div class="gs-layout">
+<section class="gs-screen gs-front" aria-label="Customer support">
+<div class="gs-window gs-portal">
+        <header class="gs-top">
+          <div class="gs-wordmark" data-full-logo="false">
+            <svg class="gs-logo" aria-hidden="true"><use href="#gs-bubbles"/></svg>
+            <span>General Support</span>
+          </div>
+          <div class="gs-contact">
+            <svg class="gs-icon" aria-hidden="true"><use href="#gs-mail"/></svg>
+            <span>support@example.com</span>
+          </div>
+        </header>
+        <div class="gs-notice" hidden><div><span></span></div></div>
+        <div class="gs-join-grid">
+          <div class="gs-join-box">
+            <div id="gs-pin-stage">
+              <div class="gs-copy">
+                <h1>Join a support session</h1>
+                <p>Enter the 6-digit PIN from your technician.</p>
+              </div>
+              <div class="gs-pin-row">
+                <span>One-time PIN</span>
+                <button type="button" class="gs-link" id="gs-hint-action" aria-controls="gs-hint" aria-expanded="false">Where’s my PIN?</button>
+              </div>
+              <div class="gs-hint" id="gs-hint" hidden><span>Your technician gives you a PIN when you request support. If it expires, ask for a new one.</span></div>
+              <div class="gs-digits" role="img" aria-label="Example PIN 482 619, for preview only">
+                <span>4</span><span>8</span><span>2</span><i></i><span>6</span><span>1</span><span>9</span>
+              </div>
+              <div class="gs-download-wrap">
+              <button class="gs-primary gs-download" type="button" id="gs-download-action" aria-describedby="gs-demo-description">
+                <svg class="gs-icon" aria-hidden="true"><use href="#gs-download"/></svg>
+                <span>Download for Windows</span>
+              </button>
+              </div>
+              <span class="gs-accessible" id="gs-demo-description">Preview the next screen without downloading a file.</span>
+            </div>
+            <div id="gs-file-stage" hidden>
+              <div class="gs-doc-icon"><svg class="gs-icon" aria-hidden="true"><use href="#gs-file"/></svg></div>
+              <div>
+                <h1>Open the support app</h1>
+                <p>Look for this file in your Downloads folder.</p>
+              </div>
+              <div class="gs-file-name">Support-LogMeInRescue.exe</div>
+              <p class="gs-demo-message" role="status">Preview only. No file was downloaded.</p>
+              <button class="gs-link gs-return" type="button" id="gs-back-action"><svg class="gs-icon" aria-hidden="true"><use href="#gs-back"/></svg>Back to PIN</button>
+            </div>
+            <div class="gs-provider"><svg class="gs-icon" aria-hidden="true"><use href="#gs-lock"/></svg>Powered by LogMeIn Rescue</div>
+          </div>
+          <aside class="gs-guide" aria-label="Instructions for Windows">
+            <div class="gs-art-wrap">
+            <svg class="gs-art" id="gs-laptop-art" viewBox="0 0 370 201" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="gs-lid" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#607da2"/><stop offset=".42" stop-color="#355173"/><stop offset="1" stop-color="#142d52"/></linearGradient>
+                <linearGradient id="gs-deck" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3f7fc"/><stop offset="1" stop-color="#c3d3e8"/></linearGradient>
+                <linearGradient id="gs-screen-fill" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcecff"/></linearGradient>
+                <linearGradient id="gs-bubble-fill" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#629fff"/><stop offset=".68" stop-color="#236CFF"/><stop offset="1" stop-color="#1752D7"/></linearGradient>
+                <linearGradient id="gs-shield-fill" x1="0" y1="0" x2=".92" y2=".84"><stop stop-color="#7bcf56"/><stop offset=".57" stop-color="#37ac26"/><stop offset="1" stop-color="#218114"/></linearGradient>
+                <linearGradient id="gs-metal" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#7287a6"/><stop offset=".08" stop-color="#c1d2eb"/><stop offset=".45" stop-color="#b1c3da"/><stop offset=".9" stop-color="#7c97b6"/><stop offset="1" stop-color="#486685"/></linearGradient>
+              </defs>
+              <path d="M58 151c-25-39-5-74 23-85 37-14 57-64 118-59 44 4 64 22 77 45 8 14 20 22 34 30 35 20 33 62 3 80-28 16-61 16-105 17-77 2-128 5-150-28Z" fill="#e6effe"/>
+              <ellipse cx="180" cy="179" rx="156" ry="16" fill="url(#gs-shadow)"/>
+              <g stroke-linecap="round">
+                <path d="M42 114c-19 2-30 38 31 41M287 37c28-5 57 10 47 44" stroke="#a2bdec" stroke-width="1.5" stroke-dasharray="3 5"/>
+                <path d="M52 41v13m-6.5-6.5h13M328 96v9m-4.5-4.5h9" stroke="#73a6fd" stroke-width="2.6"/>
+                <path d="M303 66v12m-6-6h12M101 15v6m-3-3h6" stroke="#68bd59" stroke-width="2.3"/>
+              </g>
+              <circle cx="23" cy="87" r="3.3" fill="#abd5a1"/><circle cx="136" cy="12" r="3.4" fill="#a1c2fe"/>
+              <circle cx="319" cy="29" r="4" stroke="#9bbffe" stroke-width="2.3"/><circle cx="338" cy="141" r="3.4" fill="#8db7ff"/>
+              <g transform="rotate(-2 186 130)">
+                <path d="M80 45a11 11 0 0 1 11-11h182a11 11 0 0 1 11 11v112H80Z" fill="#9baec7"/>
+                <path d="M81 47a11 11 0 0 1 11-11h180a11 11 0 0 1 11 11v110H81Z" fill="url(#gs-lid)"/>
+                <rect x="88" y="43" width="188" height="106" rx="5" fill="url(#gs-screen-fill)"/>
+                <circle cx="181" cy="39.4" r="1.4" fill="#8ba7c7"/>
+                <path d="m88 83 45-40h36l-81 78Z" fill="white" opacity=".43"/>
+                <rect x="107" y="60" width="146" height="78" rx="6" fill="#d4e4f9"/>
+                <rect x="107" y="57" width="146" height="78" rx="6" fill="white"/>
+                <path d="M107 63a6 6 0 0 1 6-6h134a6 6 0 0 1 6 6v8H107Z" fill="#c5dbfd"/>
+                <g fill="#fff"><circle cx="115" cy="64" r="2"/><circle cx="122" cy="64" r="2"/><circle cx="129" cy="64" r="2"/></g>
+                <rect x="118" y="81" width="36" height="42" rx="4" fill="#e8f2ff"/>
+                <circle cx="136" cy="95" r="7" fill="#9bc2fc"/>
+                <path d="M124 116a12 12 0 1 1 24 0" fill="#9bc2fc"/>
+                <rect x="164" y="82" width="48" height="5.5" rx="2.75" fill="#7593ba"/>
+                <rect x="164" y="94" width="70" height="4" rx="2" fill="#dce6f1"/>
+                <rect x="164" y="103" width="53" height="4" rx="2" fill="#dce6f1"/>
+                <rect x="164" y="115" width="30" height="8" rx="4" fill="#8cd383"/>
+                <path d="M47 170h266v3q-1 9-15 9H62q-13 0-15-9Z" fill="url(#gs-metal)"/>
+                <path d="M81 155h202l30 14.7q2 2.3-3 2.3H50q-5 0-3-2.3Z" fill="url(#gs-deck)"/>
+                <path d="M92 157h181l12 6H78Z" fill="#91a8c5"/>
+                <path d="m160 165-6 5h55l-6-5Z" fill="#b6c8df"/>
+                <path d="M155 172h54l-3 3h-48Z" fill="#768da7"/>
+              </g>
+              <g transform="translate(43 66) rotate(-9 35 24)" filter="url(#gs-float)">
+                <path d="M17 3h37Q71 3 71 20v14q0 15-15 15H34L20 60q-4 3-4-2v-9Q0 48 0 33V20Q0 3 17 3Z" fill="#154fc3"/>
+                <path d="M17 0h37Q71 0 71 17v14q0 15-15 15H34L20 57q-4 3-4-2v-9Q0 45 0 30V17Q0 0 17 0Z" fill="url(#gs-bubble-fill)" stroke="#82b7ff" stroke-width="1.2"/>
+                <g fill="white"><circle cx="20" cy="23" r="4.2"/><circle cx="35.5" cy="23" r="4.2"/><circle cx="51" cy="23" r="4.2"/></g>
+              </g>
+              <g transform="translate(238 79) rotate(8 40 48)" filter="url(#gs-float)">
+                <path d="M42 4Q61 15 81 17v23Q81 77 42 94 3 77 3 40V17Q23 15 42 4Z" fill="#1b6e1b"/>
+                <path d="M39 1Q58 12 78 14v23Q78 74 39 91 0 74 0 37V14Q20 12 39 1Z" fill="url(#gs-shield-fill)" stroke="#9fe189" stroke-width="1.4"/>
+                <path d="M39 9Q56 18 70 20v17q0 32-31 45Q8 69 8 37V20Q22 18 39 9Z" fill="#fff" opacity=".11"/>
+                <path d="M39 9Q22 18 8 20v17q0 32 31 45Z" fill="#fff" opacity=".13"/>
+                <path d="m21 44 12 12 23-26" stroke="#146320" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" opacity=".25" transform="translate(0 2)"/>
+                <path d="m21 44 12 12 23-26" stroke="white" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            </div>
+            <div class="gs-instructions">
+              <div class="gs-guide-title"><h2>What happens next</h2></div>
+              <ol>
+                <li>
+                  <div class="gs-step" aria-hidden="true">1</div>
+                  <div class="gs-step-copy"><div><h3>Open the downloaded file</h3><p>In your Downloads folder, look for</p></div><strong class="gs-exe">Support-LogMeInRescue.exe</strong></div>
+                </li>
+                <li>
+                  <div class="gs-step" aria-hidden="true">2</div>
+                  <div><h3>Review the access request</h3><p>Only let a technician view or control your screen if you asked for help and trust them.</p></div>
+                </li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+        <footer class="gs-bottom">
+          <div class="gs-reach" >
+            <span ><svg class="gs-icon" aria-hidden="true"><use href="#gs-clock"/></svg><span>Mon–Fri, 9 am–6 pm IST</span></span>
+            <span hidden><svg class="gs-icon" aria-hidden="true"><use href="#gs-phone"/></svg><span></span></span>
+          </div>
+          <div class="gs-vision" aria-label="Reading preferences">
+            <button id="gs-text-size" type="button" aria-pressed="false"><span aria-hidden="true" class="gs-aa">Aa</span>Larger text</button>
+            <button id="gs-high-contrast" type="button" aria-pressed="false"><svg class="gs-icon" aria-hidden="true"><use href="#gs-contrast"/></svg>High contrast</button>
+          </div>
+        </footer>
+      </div>
+</section></div></div><script>// This staging page has no connection, navigation, code entry, or download handler.
+(() => {
+  const byId = id => document.getElementById(id);
+  const page = byId("portal-proposal");
+  const help = byId("gs-hint-action");
+  help.addEventListener("click", () => {
+    const tip = byId("gs-hint");
+    tip.hidden = !tip.hidden;
+    help.setAttribute("aria-expanded",String(!tip.hidden));
+  });
+  for (const [id,property] of [["gs-text-size","large"],["gs-high-contrast","contrast"]]) {
+    const button = byId(id);
+    button.addEventListener("click", () => {
+      const active = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed",String(active));
+      page.dataset[property] = String(active);
+    });
+  }
+  function preview(file) {
+    byId("gs-pin-stage").hidden = file;
+    byId("gs-file-stage").hidden = !file;
+    byId(file ? "gs-back-action" : "gs-download-action").focus({preventScroll:true});
+  }
+  byId("gs-download-action").addEventListener("click",()=>preview(true));
+  byId("gs-back-action").addEventListener("click",()=>preview(false));
+})();</script>
+</body></html>
