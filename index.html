@@ -225,6 +225,11 @@ html,body {margin:0;padding:0;background:white;color:#222}
 <div id="portal-proposal" data-side="right" data-digits="boxes" data-size="standard" data-art-size="standard" data-shape="rounded" data-paper="gray" style="--gs-green:#2ca01c;--gs-blue:#236cff;--gs-web-font:var(--gs-font);--gs-ink-on-green:#ffffff">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="display:block;position:absolute">
     <defs>
+      <symbol id="gs-bubbles" viewBox="0 0 48 48">
+        <path fill="var(--gs-blue)" d="M19 19h15a11 11 0 0 1 11 11v12.3c0 1.4-1.4 2.1-2.5 1.4L36.8 40H25a10 10 0 0 1-10-10v-7a4 4 0 0 1 4-4Z"/>
+        <path fill="var(--gs-green)" stroke="white" stroke-width="2.5" d="M15 3h9a13 13 0 0 1 13 13v2a13 13 0 0 1-13 13H13L4.9 36a1.8 1.8 0 0 1-2.8-1.5V16A13 13 0 0 1 15 3Z"/>
+        <g fill="white"><circle cx="12" cy="17" r="2.25"/><circle cx="19.5" cy="17" r="2.25"/><circle cx="27" cy="17" r="2.25"/></g>
+      </symbol>
       <symbol id="gs-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6.5 7 5.4a2.5 2.5 0 0 0 3 0l7-5.4"/></symbol>
       <symbol id="gs-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5"/></symbol>
       <symbol id="gs-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4.5v2.1"/></symbol>
@@ -242,8 +247,8 @@ html,body {margin:0;padding:0;background:white;color:#222}
 <div class="gs-window gs-portal">
         <header class="gs-top">
           <div class="gs-wordmark" data-full-logo="false">
-            <img class="gs-user-logo" src="data:image/png;base64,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" alt="">
-            <span>Quickbooks Support</span>
+            <svg class="gs-logo" aria-hidden="true"><use href="#gs-bubbles"/></svg>
+            <span>General Support</span>
           </div>
           <div class="gs-contact">
             <svg class="gs-icon" aria-hidden="true"><use href="#gs-mail"/></svg>
